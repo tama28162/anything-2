@@ -1,5 +1,5 @@
 import React from 'react';
-import { useCurrentFrame, interpolate, spring, useVideoConfig } from 'remotion';
+import { Audio, Sequence, staticFile, useCurrentFrame, interpolate, spring, useVideoConfig } from 'remotion';
 import { Background, Particles } from '../components/Background';
 import { KineticText } from '../components/KineticText';
 import { tokens } from '../theme';
@@ -30,6 +30,12 @@ export const Hook: React.FC = () => {
     >
       <Background />
       <Particles count={15} />
+      <Sequence from={0}>
+        <Audio src={staticFile('sfx/whoosh.wav')} volume={0.3} />
+      </Sequence>
+      <Sequence from={26}>
+        <Audio src={staticFile('sfx/pop.wav')} volume={0.4} />
+      </Sequence>
 
       <div
         style={{

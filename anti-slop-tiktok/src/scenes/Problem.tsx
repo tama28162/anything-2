@@ -1,5 +1,5 @@
 import React from 'react';
-import { useCurrentFrame, interpolate, spring, useVideoConfig } from 'remotion';
+import { Audio, Sequence, staticFile, useCurrentFrame, interpolate, spring, useVideoConfig } from 'remotion';
 import { Background } from '../components/Background';
 import { KineticText } from '../components/KineticText';
 import { tokens } from '../theme';
@@ -34,6 +34,11 @@ export const Problem: React.FC = () => {
       }}
     >
       <Background variant="warm" />
+      {[20, 30, 40, 50, 60].map((f) => (
+        <Sequence key={f} from={f}>
+          <Audio src={staticFile('sfx/tick.wav')} volume={0.25} />
+        </Sequence>
+      ))}
 
       <div
         style={{

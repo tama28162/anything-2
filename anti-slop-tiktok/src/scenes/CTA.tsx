@@ -1,5 +1,5 @@
 import React from 'react';
-import { useCurrentFrame, interpolate, spring, useVideoConfig } from 'remotion';
+import { Audio, Sequence, staticFile, useCurrentFrame, interpolate, spring, useVideoConfig } from 'remotion';
 import { Background, Particles } from '../components/Background';
 import { KineticText } from '../components/KineticText';
 import { tokens } from '../theme';
@@ -31,6 +31,18 @@ export const CTA: React.FC = () => {
     >
       <Background />
       <Particles count={30} />
+      <Sequence from={0}>
+        <Audio src={staticFile('sfx/whoosh.wav')} volume={0.25} />
+      </Sequence>
+      <Sequence from={35}>
+        <Audio src={staticFile('sfx/pop.wav')} volume={0.4} />
+      </Sequence>
+      <Sequence from={60}>
+        <Audio src={staticFile('sfx/tick.wav')} volume={0.25} />
+      </Sequence>
+      <Sequence from={85}>
+        <Audio src={staticFile('sfx/chime.wav')} volume={0.45} />
+      </Sequence>
 
       <div
         style={{

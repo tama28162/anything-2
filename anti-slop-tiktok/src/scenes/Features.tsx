@@ -1,5 +1,5 @@
 import React from 'react';
-import { useCurrentFrame, interpolate, spring, useVideoConfig } from 'remotion';
+import { Audio, Sequence, staticFile, useCurrentFrame, interpolate, spring, useVideoConfig } from 'remotion';
 import { Background } from '../components/Background';
 import { KineticText } from '../components/KineticText';
 import { tokens } from '../theme';
@@ -32,6 +32,11 @@ export const Features: React.FC = () => {
       }}
     >
       <Background variant="warm" />
+      {[25, 40, 55, 165].map((f) => (
+        <Sequence key={f} from={f}>
+          <Audio src={staticFile('sfx/pop.wav')} volume={f === 165 ? 0.3 : 0.35} />
+        </Sequence>
+      ))}
 
       <div
         style={{
