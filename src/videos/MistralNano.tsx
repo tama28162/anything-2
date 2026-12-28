@@ -20,6 +20,7 @@ import {
   fontMono,
   sceneAbsolute,
 } from '../components/Visuals';
+import {CapabilityIcon, ConfettiBurst, MusicVisualizer, TerminalCursor} from '../components/Enhancements';
 
 export const mistralNanoSchema = z.object({
   title: z.string().min(1),
@@ -195,13 +196,10 @@ const CapabilitiesScene: React.FC = () => {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    fontFamily: fontMono,
-                    fontSize: 28,
-                    fontWeight: 700,
                     flexShrink: 0,
                   }}
                 >
-                  {String(index + 1).padStart(2, '0')}
+                  <CapabilityIcon index={index} />
                 </div>
                 <div style={{fontSize: 44, fontWeight: 650}}>{item}</div>
               </GlassCard>
@@ -240,24 +238,39 @@ const WorkflowScene: React.FC = () => {
         />
         <div
           style={{
+            position: 'relative',
             marginTop: 48,
             height: 6,
             borderRadius: 999,
             background: 'rgba(255,255,255,0.12)',
-            overflow: 'hidden',
           }}
         >
           <div
             style={{
               width: `${progress}%`,
               height: '100%',
+              borderRadius: 999,
               background: `linear-gradient(90deg, ${colors.primary}, ${colors.hot})`,
+            }}
+          />
+          <div
+            style={{
+              position: 'absolute',
+              left: `${progress}%`,
+              top: '50%',
+              width: 18,
+              height: 18,
+              borderRadius: '50%',
+              background: colors.primary,
+              transform: 'translate(-50%, -50%)',
+              boxShadow: '0 0 24px rgba(255,216,0,0.65)',
             }}
           />
         </div>
         <div style={{marginTop: 56, display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 20}}>
           {workflow.map((step, index) => {
             const itemProgress = interpolate(frame, [50 + index * 18, 85 + index * 18], [0, 1], clamp);
+            const active = progress >= index * 25;
             return (
               <GlassCard
                 key={step.label}
@@ -266,12 +279,24 @@ const WorkflowScene: React.FC = () => {
                   padding: 28,
                   opacity: itemProgress,
                   transform: `translateY(${(1 - itemProgress) * 34}px)`,
+                  borderColor: active ? 'rgba(255,216,0,0.55)' : 'rgba(255,255,255,0.14)',
+                  boxShadow: active
+                    ? '0 20px 70px rgba(255,130,5,0.16)'
+                    : '0 24px 80px rgba(0,0,0,0.28)',
                 }}
               >
                 <div style={{fontFamily: fontMono, fontSize: 26, color: colors.primary}}>
                   {String(index + 1).padStart(2, '0')}
                 </div>
-                <div style={{marginTop: 34, fontSize: 40, fontWeight: 750, letterSpacing: -1}}>
+                <div
+                  style={{
+                    marginTop: 34,
+                    fontSize: 40,
+                    fontWeight: 750,
+                    letterSpacing: -1,
+                    color: active ? colors.primary : colors.text,
+                  }}
+                >
                   {step.label}
                 </div>
                 <div style={{marginTop: 16, fontSize: 30, color: colors.dim}}>{step.description}</div>
@@ -334,6 +359,7 @@ const SandboxScene: React.FC = () => (
           {terminalLines.map((line) => (
             <TerminalLine key={line.text} text={line.text} delay={line.delay} color={line.color} />
           ))}
+          <TerminalCursor />
         </div>
       </GlassCard>
     </div>
@@ -367,6 +393,7 @@ const OutroScene: React.FC<{title: string}> = ({title}) => {
   return (
     <Scene>
       <SceneHeader section="05 / OUTRO" />
+      <ConfettiBurst />
       <div
         style={{
           position: 'absolute',
@@ -454,6 +481,7 @@ export const MistralNano: React.FC<z.infer<typeof mistralNanoSchema>> = ({title}
         </TransitionSeries.Sequence>
       </TransitionSeries>
       <Audio src={staticFile('music.mp3')} volume={musicVolume} />
+      <MusicVisualizer src={staticFile('music.mp3')} />
       <div
         style={{
           position: 'absolute',

@@ -94,6 +94,16 @@ export const Background: React.FC = () => {
         overflow: 'hidden',
       }}
     >
+      <AbsoluteFill
+        style={{
+          backgroundImage:
+            'linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px)',
+          backgroundSize: '80px 80px',
+          backgroundPosition: `${frame * 0.08}px ${frame * 0.05}px`,
+          maskImage: 'radial-gradient(circle at 50% 45%, black 0%, transparent 78%)',
+          opacity: 0.55,
+        }}
+      />
       <div
         style={{
           position: 'absolute',
