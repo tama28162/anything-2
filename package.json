@@ -1,0 +1,28 @@
+{
+  "name": "mistral-5-nano-vibe-video",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "compositions": "remotion compositions src/index.ts",
+    "render": "remotion render src/index.ts MistralNano out/mistral-5-nano.mp4",
+    "render:safe": "bash scripts/render-safe.sh src/index.ts MistralNano out/mistral-5-nano.mp4",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.552",
+    "@remotion/fonts": "4.0.552",
+    "@remotion/media-utils": "4.0.552",
+    "@remotion/transitions": "4.0.552",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "4.0.552",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@sparticuz/chromium": "^158.0.1",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.6.0"
+  }
+}
