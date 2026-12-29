@@ -8,7 +8,7 @@ import {
   useCurrentFrame,
 } from 'remotion';
 import {TransitionSeries, linearTiming} from '@remotion/transitions';
-import {fade} from '@remotion/transitions/fade';
+import {slide} from '@remotion/transitions/slide';
 import {z} from 'zod';
 import {
   Background,
@@ -20,7 +20,8 @@ import {
   fontMono,
   sceneAbsolute,
 } from '../components/Visuals';
-import {CapabilityIcon, ConfettiBurst, MusicVisualizer, TerminalCursor} from '../components/Enhancements';
+import {BeatDot, CapabilityIcon, ConfettiBurst, MusicVisualizer, TerminalCursor} from '../components/Enhancements';
+import {TRANSITION_FRAMES} from '../beat';
 
 export const mistralNanoSchema = z.object({
   title: z.string().min(1),
@@ -456,32 +457,33 @@ export const MistralNano: React.FC<z.infer<typeof mistralNanoSchema>> = ({title}
   return (
     <AbsoluteFill style={{backgroundColor: colors.bg}}>
       <TransitionSeries>
-        <TransitionSeries.Sequence durationInFrames={180}>
+        <TransitionSeries.Sequence durationInFrames={181}>
           <IntroScene title={title} />
         </TransitionSeries.Sequence>
-        <TransitionSeries.Transition presentation={fade()} timing={linearTiming({durationInFrames: 15})} />
-        <TransitionSeries.Sequence durationInFrames={285}>
+        <TransitionSeries.Transition presentation={slide({direction: 'from-right'})} timing={linearTiming({durationInFrames: TRANSITION_FRAMES})} />
+        <TransitionSeries.Sequence durationInFrames={282}>
           <IdentityScene />
         </TransitionSeries.Sequence>
-        <TransitionSeries.Transition presentation={fade()} timing={linearTiming({durationInFrames: 15})} />
-        <TransitionSeries.Sequence durationInFrames={345}>
+        <TransitionSeries.Transition presentation={slide({direction: 'from-right'})} timing={linearTiming({durationInFrames: TRANSITION_FRAMES})} />
+        <TransitionSeries.Sequence durationInFrames={353}>
           <CapabilitiesScene />
         </TransitionSeries.Sequence>
-        <TransitionSeries.Transition presentation={fade()} timing={linearTiming({durationInFrames: 15})} />
-        <TransitionSeries.Sequence durationInFrames={375}>
+        <TransitionSeries.Transition presentation={slide({direction: 'from-right'})} timing={linearTiming({durationInFrames: TRANSITION_FRAMES})} />
+        <TransitionSeries.Sequence durationInFrames={367}>
           <WorkflowScene />
         </TransitionSeries.Sequence>
-        <TransitionSeries.Transition presentation={fade()} timing={linearTiming({durationInFrames: 15})} />
-        <TransitionSeries.Sequence durationInFrames={315}>
+        <TransitionSeries.Transition presentation={slide({direction: 'from-right'})} timing={linearTiming({durationInFrames: TRANSITION_FRAMES})} />
+        <TransitionSeries.Sequence durationInFrames={311}>
           <SandboxScene />
         </TransitionSeries.Sequence>
-        <TransitionSeries.Transition presentation={fade()} timing={linearTiming({durationInFrames: 15})} />
-        <TransitionSeries.Sequence durationInFrames={375}>
+        <TransitionSeries.Transition presentation={slide({direction: 'from-right'})} timing={linearTiming({durationInFrames: TRANSITION_FRAMES})} />
+        <TransitionSeries.Sequence durationInFrames={376}>
           <OutroScene title={title} />
         </TransitionSeries.Sequence>
       </TransitionSeries>
       <Audio src={staticFile('music.mp3')} volume={musicVolume} />
       <MusicVisualizer src={staticFile('music.mp3')} />
+      <BeatDot />
       <div
         style={{
           position: 'absolute',

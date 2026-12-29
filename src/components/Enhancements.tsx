@@ -2,6 +2,7 @@ import React from 'react';
 import {AbsoluteFill, interpolate, random, useCurrentFrame, useVideoConfig} from 'remotion';
 import {useAudioData, visualizeAudioWaveform} from '@remotion/media-utils';
 import {colors} from './Visuals';
+import {beatPulse} from '../beat';
 
 const clamp = {
   extrapolateLeft: 'clamp',
@@ -17,6 +18,7 @@ export const MusicVisualizer: React.FC<{src: string}> = ({src}) => {
     return null;
   }
 
+  const pulse = beatPulse(frame);
   const amplitudes = visualizeAudioWaveform({
     fps,
     frame,
@@ -37,7 +39,9 @@ export const MusicVisualizer: React.FC<{src: string}> = ({src}) => {
         alignItems: 'center',
         justifyContent: 'center',
         gap: 3,
-        opacity: 0.5,
+        opacity: 0.42 + pulse * 0.18,
+        transform: `scaleY(${1 + pulse * 0.12})`,
+        transformOrigin: 'center',
         pointerEvents: 'none',
       }}
     >
@@ -56,6 +60,28 @@ export const MusicVisualizer: React.FC<{src: string}> = ({src}) => {
         );
       })}
     </div>
+  );
+};
+
+export const BeatDot: React.FC = () => {
+  const frame = useCurrentFrame();
+  const pulse = beatPulse(frame);
+  const size = 10 + pulse * 10;
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        right: 120,
+        bottom: 82,
+        width: size,
+        height: size,
+        borderRadius: '50%',
+        background: colors.primary,
+        opacity: 0.35 + pulse * 0.65,
+        boxShadow: `0 0 ${12 + pulse * 18}px rgba(255,216,0,${0.25 + pulse * 0.45})`,
+        pointerEvents: 'none',
+      }}
+    />
   );
 };
 
