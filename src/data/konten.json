@@ -1,0 +1,35 @@
+{
+  "tipe": "listicle",
+  "platform": "reels",
+  "hookLines": ["New year,", "new me"],
+  "hookAccent": "me",
+  "hookCaption": "Tiga resolusi yang cukup realistis",
+  "setupLines": ["Jangan ubah", "semuanya"],
+  "setupAccent": "semuanya",
+  "poin": [
+    {
+      "nomor": "01",
+      "lines": ["Tidur", "cukup"],
+      "caption": "Mulai dari malam ini",
+      "accent": "Tidur"
+    },
+    {
+      "nomor": "02",
+      "lines": ["Gerak setiap", "hari"],
+      "caption": "Mulai dari berjalan kaki",
+      "accent": "Gerak"
+    },
+    {
+      "nomor": "03",
+      "lines": ["Fokus pada", "progres"],
+      "caption": "Bukan kesempurnaan",
+      "accent": "progres"
+    }
+  ],
+  "ctaLines": ["Pilih satu,", "mulai hari ini"],
+  "ctaAccent": "satu",
+  "ctaCaption": "Simpan untuk resolusimu",
+  "audio": {
+    "bgm": "audio/new-year-new-me.wav"
+  }
+}
